@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is it true that for every finite simple undirected graph $G$ and every integer $k\\ge 5$, the rainbow total domination number satisfies\n\n$$\\gamma_{k\\mathrm{rt}}(G)\\ge 2\\gamma(G)?$$",
+      "id": "universal-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (k : ℤ),\n    5 ≤ k → 2 * rainbowProblemDominationNumber G ≤ rainbowTotalDominationNumber G k.toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $D\\subseteq V(G)$ is dominating if each vertex outside $D$ has a neighbor in $D$. The domination number $\\gamma(G)$ is the minimum of $|D|$ over all dominating sets.",
+      "id": "ordinary-domination",
+      "lean_fragment": "def isRainbowProblemDominatingSet {V : Type*} (G : SimpleGraph V)\n    (D : Finset V) : Prop :=\n  ∀ v, v ∈ D ∨ ∃ w ∈ D, G.Adj v w\n\nnoncomputable def rainbowProblemDominationNumber {V : Type*} (G : SimpleGraph V) : Nat :=\n  sInf {n | ∃ D : Finset V, isRainbowProblemDominatingSet G D ∧ D.card = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[k]=\\{1,\\ldots,k\\}$ and let $N_G(v)$ be the open neighborhood of $v$. A $k$-rainbow total dominating function assigns a subset $f(v)\\subseteq [k]$ to each vertex.",
+      "id": "labels-and-neighborhoods",
+      "lean_fragment": "private def isRainbowTotalLabeling {V : Type*} (G : SimpleGraph V) {k : Nat}\n    (f : V → Finset (Fin k)) : Prop :=\n  (∀ v, f v = ∅ → ∀ i : Fin k, ∃ u, G.Adj v u ∧ i ∈ f u) ∧\n  (∀ v (i : Fin k), f v = {i} → ∃ u, G.Adj v u ∧ i ∈ f u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $f(v)=\\varnothing$, then $\\bigcup_{u\\in N_G(v)} f(u)=[k]$.",
+      "id": "empty-label",
+      "lean_fragment": "(∀ v, f v = ∅ → ∀ i : Fin k, ∃ u, G.Adj v u ∧ i ∈ f u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $f(v)=\\{i\\}$, there is a neighbor $u\\in N_G(v)$ with $i\\in f(u)$. A label with at least two colors imposes no further condition.",
+      "id": "singleton-label",
+      "lean_fragment": "(∀ v (i : Fin k), f v = {i} → ∃ u, G.Adj v u ∧ i ∈ f u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\gamma_{k\\mathrm{rt}}(G)$ is the minimum weight $\\sum_{v\\in V(G)}|f(v)|$ over all such functions.",
+      "id": "minimum-rainbow-weight",
+      "lean_fragment": "private def rainbowTotalLabelingWeight {V : Type*} [Fintype V] {k : Nat}\n    (f : V → Finset (Fin k)) : Nat :=\n  Finset.univ.sum fun v => (f v).card\n\nprivate noncomputable def rainbowTotalDominationNumber {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (k : Nat) : Nat :=\n  sInf {w | ∃ f : V → Finset (Fin k),\n    isRainbowTotalLabeling G f ∧ rainbowTotalLabelingWeight f = w}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f83f43f55f55f834ec300cca7759bb37a410a9e9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition encodes the universal lower bound using minimum dominating set size and minimum rainbow total labeling weight, with both neighborhood conditions on labels.",
+      "credit": "Rija Erveš, Tadeja Kraner Šumenjak and Aleksandra Tepeh posed Question One. Trureturing later formalized a counterexample with five colors to that universal lower bound.",
+      "motivation": "The authors ask whether twice the ordinary domination number bounds rainbow total domination from below for every graph when at least five colors are available.",
+      "statement": "Is it true that for every finite simple undirected graph $G$ and every integer $k\\ge 5$, the rainbow total domination number satisfies\n\n$$\\gamma_{k\\mathrm{rt}}(G)\\ge 2\\gamma(G)?$$",
+      "title": "Is rainbow total domination at least twice the domination number with five or more colors?"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用支配集的最小基数与可行标号的最小权重表述普遍下界，保留空标签与单色标签各自的邻域条件。",
+      "credit": "问题一由 Rija Erveš、Tadeja Kraner Šumenjak 和 Aleksandra Tepeh 提出。Trureturing 随后形式化了否证该普遍下界的五色反例。",
+      "motivation": "作者考察只要至少有五种可用颜色，普通支配数的两倍能否作为每个图的彩虹全支配数的下界。",
+      "statement": "对每个有限简单无向图 $G$ 和每个整数 $k\\ge 5$，是否都有\n\n$$\\gamma_{k\\mathrm{rt}}(G)\\ge 2\\gamma(G)?$$",
+      "title": "五色及以上的彩虹全支配数是否至少为支配数的两倍"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-080512-6658-RainbowTotalDominationAtLeastTwiceWithFiveOrMoreColors",
+  "review_scope": {
+    "boundary_cases": "The exact threshold of five is included. Both minima vanish on the empty graph, and vertices with no neighbors can carry labels of two colors.",
+    "correspondence": {
+      "conclusion": "Twice the ordinary domination number is at most the rainbow total domination number with the stated color count.",
+      "correspondence": "Finite vertex sets, adjacency and color subsets encode the objects directly. The open neighborhood union is encoded by a witness for each color.",
+      "definitions": "The two graph parameters minimize ordinary dominating set size and feasible rainbow total labeling weight. Feasibility has separate implications for empty and singleton labels.",
+      "hypotheses": "The graph is finite, simple and undirected, and the integer color count is at least five. Neither connectivity nor bipartiteness is assumed.",
+      "reviewer": "site-review-sAXqt_s8g8iGJnWiqC1932QoBaT7o9rT5hJVCF5T1kE",
+      "scope": "The proposition expresses all of Question One. The five color sufficiency observation follows from monotonicity and Conjecture Fourteen poses a distinct four color bound.",
+      "source_statement": "The version of record published on February 19, 2026 asks the universal lower bound in Section Four, Question One. Section One supplies the definitions."
+    },
+    "dependencies": "The frozen source uses Mathlib finite sets, simple graph adjacency, finite sums and natural infima. The saved problem references identify the external counterexample that resolves the question.",
+    "domains": "Finite vertex types with a simple graph encode the finite undirected graph domain. Under the integer threshold, conversion to a natural number preserves the size of the palette.",
+    "nonvacuity": "The entire vertex set dominates a finite graph. Two fixed colors assigned at every vertex give a feasible labeling under the stated threshold.",
+    "preparer": "site-publication-f83f43f55f55f834ec300cca7759bb37a410a9e9",
+    "reviewer": "site-review-sAXqt_s8g8iGJnWiqC1932QoBaT7o9rT5hJVCF5T1kE",
+    "source_sha256": "117f2c005a8d2a1baa370fd313f5b14008d09c86fcb93a0302b3779d4b9ffc0f",
+    "target_digest": "d93da79d254a0d426f7710530b9a7dbbc6d6a3a6b6126fad7ebc4d2ba37fa430"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rija Erveš",
+      "Tadeja Kraner Šumenjak",
+      "Aleksandra Tepeh"
+    ],
+    "locator": "Section Four, Concluding Remarks, Question One. 第四节“结语”，问题一。",
+    "path": "README.md",
+    "prior_credit": "Erveš, Kraner Šumenjak and Tepeh posed Question One. Trureturing later formalized a five-color counterexample that refutes the universal inequality. 问题一由 Erveš、Kraner Šumenjak 和 Tepeh 提出。Trureturing 随后形式化了五色反例，否证了这一全称不等式。",
+    "revision": "f83f43f55f55f834ec300cca7759bb37a410a9e9",
+    "sha256": "117f2c005a8d2a1baa370fd313f5b14008d09c86fcb93a0302b3779d4b9ffc0f"
+  },
+  "source_digest": "117f2c005a8d2a1baa370fd313f5b14008d09c86fcb93a0302b3779d4b9ffc0f",
+  "sources": {
+    "README.md": {
+      "sha256": "117f2c005a8d2a1baa370fd313f5b14008d09c86fcb93a0302b3779d4b9ffc0f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef isRainbowProblemDominatingSet {V : Type*} (G : SimpleGraph V)\n    (D : Finset V) : Prop :=\n  ∀ v, v ∈ D ∨ ∃ w ∈ D, G.Adj v w\n\nnoncomputable def rainbowProblemDominationNumber {V : Type*} (G : SimpleGraph V) : Nat :=\n  sInf {n | ∃ D : Finset V, isRainbowProblemDominatingSet G D ∧ D.card = n}\n\nprivate def isRainbowTotalLabeling {V : Type*} (G : SimpleGraph V) {k : Nat}\n    (f : V → Finset (Fin k)) : Prop :=\n  (∀ v, f v = ∅ → ∀ i : Fin k, ∃ u, G.Adj v u ∧ i ∈ f u) ∧\n  (∀ v (i : Fin k), f v = {i} → ∃ u, G.Adj v u ∧ i ∈ f u)\n\nprivate def rainbowTotalLabelingWeight {V : Type*} [Fintype V] {k : Nat}\n    (f : V → Finset (Fin k)) : Nat :=\n  Finset.univ.sum fun v => (f v).card\n\nprivate noncomputable def rainbowTotalDominationNumber {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (k : Nat) : Nat :=\n  sInf {w | ∃ f : V → Finset (Fin k),\n    isRainbowTotalLabeling G f ∧ rainbowTotalLabelingWeight f = w}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (k : ℤ),\n    5 ≤ k → 2 * rainbowProblemDominationNumber G ≤ rainbowTotalDominationNumber G k.toNat\n",
+    "state": "preparing",
+    "target_digest": "d93da79d254a0d426f7710530b9a7dbbc6d6a3a6b6126fad7ebc4d2ba37fa430"
+  },
+  "target_id": "proposition"
+}
