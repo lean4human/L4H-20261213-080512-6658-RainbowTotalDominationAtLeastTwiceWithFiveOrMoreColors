@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The threshold includes five. The empty graph gives zero on both sides, and graphs with isolated vertices are included.",
+      "clause": "universal-bound",
+      "conclusion": "The natural number inequality places twice the domination number on the smaller side. This is the same lower bound as the reversed comparison symbol in the article.",
+      "definitions": "The two numbers are the least feasible labeling weight and the least dominating set size. The coefficient two applies to the latter.",
+      "dependencies": "The integer to natural number conversion preserves the color count under the threshold. The target needs no monotonicity theorem or counterexample as a premise.",
+      "hypotheses": "The graph is finite, simple and undirected. The only additional premise is that the integer color count is at least five.",
+      "nonvacuity": "Finite simple graphs and an integer color count of five meet the premises. Both optimization problems have feasible objects throughout the domain.",
+      "quantifiers": "The vertex type, its finite enumeration, the graph and the integer color count are universally quantified before the lower bound.",
+      "scope_and_credit": "Section Four, Question One is the 2026 question of Erveš, Kraner Šumenjak and Tepeh. The later Trureturing result addresses its negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex must belong to every dominating set. The empty vertex set has the empty dominating set of size zero.",
+      "clause": "ordinary-domination",
+      "conclusion": "The resulting natural number is the attained minimum cardinality of a set dominating all vertices outside it.",
+      "definitions": "A finite set of vertices represents each candidate. The infimum ranges over exactly the natural cardinalities of the dominating candidates.",
+      "dependencies": "The definition uses finite set cardinality, simple graph adjacency and the natural number infimum of a nonempty set.",
+      "hypotheses": "The theorem context supplies finiteness, so every subset of the vertex set is representable and the whole vertex set is available as a candidate.",
+      "nonvacuity": "The whole finite vertex set satisfies the membership disjunct at every vertex, so the set of candidate sizes is nonempty.",
+      "quantifiers": "The predicate checks every vertex. For a vertex outside the candidate set there must exist an adjacent member of the set.",
+      "scope_and_credit": "This is the ordinary domination definition in Section One of the source article. It is the parameter on the right of the article inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty vertex type admits the empty function. Isolated vertices have empty open neighborhoods and may use labels containing two colors.",
+      "clause": "labels-and-neighborhoods",
+      "conclusion": "Every vertex receives a subset of the palette. The relabeling preserves membership, cardinality and all neighbor tests.",
+      "definitions": "Indexing a palette from zero instead of one is a bijective relabeling. Graph adjacency describes the open neighborhood used in both conditions.",
+      "dependencies": "The representation uses finite subsets of a finite color type and the symmetric, irreflexive adjacency relation of the graph.",
+      "hypotheses": "The target uses a loopless undirected graph and the natural count associated to an integer of at least five.",
+      "nonvacuity": "At least two distinct elements of the palette are available. Using those two elements at every vertex satisfies the two implications.",
+      "quantifiers": "The labeling is a function defined at each vertex, and the color binders range over every element of the finite palette.",
+      "scope_and_credit": "The palette and the open neighborhood are the ones in Section One. The Lean palette changes only the indexing convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex cannot receive an empty label with a positive palette, while the test holds vacuously on the empty graph.",
+      "clause": "empty-label",
+      "conclusion": "The union over the neighbors contains every palette color and is itself a subset of the palette, which gives equality.",
+      "definitions": "Colorwise membership in a union is represented by an existential neighbor. All its member colors already belong to the palette by type.",
+      "dependencies": "The equivalence of the union identity and the colorwise test uses adjacency and the fixed finite palette as the label universe.",
+      "hypotheses": "The empty label triggers the test. A witness must be adjacent in the simple graph, so the neighborhood is open.",
+      "nonvacuity": "The premise can occur on a nonisolated vertex. Assigning the full palette to its neighbor supplies a witness for every color.",
+      "quantifiers": "For every vertex with an empty label and every palette color, the predicate requires an adjacent witness that carries that color.",
+      "scope_and_credit": "The first condition defining a rainbow total dominating function appears in Section One of the source paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex cannot carry a singleton. Two adjacent vertices can carry the same singleton and serve as witnesses for each other.",
+      "clause": "singleton-label",
+      "conclusion": "Every singleton has its color at an adjacent vertex. Both implications have false premises at any label with at least two colors.",
+      "definitions": "A singleton is a finite set with exactly one color. The witness label must contain that color and may contain other colors as well.",
+      "dependencies": "The clause uses singleton finite set equality, membership in the neighbor label and simple graph adjacency.",
+      "hypotheses": "This implication applies when the label equals the specified singleton. The preceding implication applies when the label is empty.",
+      "nonvacuity": "On a graph with one edge, assigning the same singleton to both ends satisfies the rule and exhibits the singleton case.",
+      "quantifiers": "The implication checks every vertex and each color. The neighbor may depend on the vertex and on its unique label color.",
+      "scope_and_credit": "The second defining condition is stated in Section One. The qualification about larger labels follows from the two stated conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph has weight zero. Isolated vertices cause no failure of existence because a label of size two is allowed at each one.",
+      "clause": "minimum-rainbow-weight",
+      "conclusion": "The defined number is an attained minimum of exactly the weights permitted by the two source labeling conditions.",
+      "definitions": "Weight is the sum of label cardinalities. The infimum is taken over the occupied natural number weights and hence gives their minimum.",
+      "dependencies": "The minimum uses the finite vertex enumeration, finite set cardinality, the two feasibility clauses and the least element of attainable natural weights.",
+      "hypotheses": "Finiteness supplies the vertex sum. The five color threshold makes available a constant label of size two for the existence argument.",
+      "nonvacuity": "Choose two colors and assign their pair to every vertex. The resulting feasible function supplies a weight, so the natural infimum is attained.",
+      "quantifiers": "The finite sum ranges over all vertices. A candidate weight belongs to the set precisely when there exists a feasible labeling attaining it.",
+      "scope_and_credit": "The definition of weight and its minimum is from Section One. The Trureturing example supplies a feasible weight bound for Question One.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "13b5b9847f27ef36212819ce2aa0d6083bf2fe4692a08a5dc18feca78a6a336f",
+  "repository": "lean4human/L4H-20261213-080512-6658-RainbowTotalDominationAtLeastTwiceWithFiveOrMoreColors",
+  "reviewer_operation": "site-review-sAXqt_s8g8iGJnWiqC1932QoBaT7o9rT5hJVCF5T1kE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire quantified comparison in Section Four, Question One is present, with every graph and every integer from five upward. The accompanying clauses cover the ordinary domination minimum and the palette, both neighborhood requirements, the vertex sum and the rainbow total minimum from Section One. The comparison is reversed typographically to the equivalent at most direction with twice the ordinary number on the left. The original authors and later formal negation are credited at their respective saved references.",
+  "source_digest": "117f2c005a8d2a1baa370fd313f5b14008d09c86fcb93a0302b3779d4b9ffc0f",
+  "target_id": "proposition"
+}

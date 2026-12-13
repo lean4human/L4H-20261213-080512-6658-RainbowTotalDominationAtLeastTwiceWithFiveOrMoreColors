@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d93da79d254a0d426f7710530b9a7dbbc6d6a3a6b6126fad7ebc4d2ba37fa430",
-      "source": {
-        "revision": "f83f43f55f55f834ec300cca7759bb37a410a9e9",
-        "path": "README.md",
-        "sha256": "117f2c005a8d2a1baa370fd313f5b14008d09c86fcb93a0302b3779d4b9ffc0f",
-        "authors": [
-          "Rija Erveš",
-          "Tadeja Kraner Šumenjak",
-          "Aleksandra Tepeh"
-        ],
-        "locator": "Section Four, Concluding Remarks, Question One. 第四节“结语”，问题一。",
-        "prior_credit": "Erveš, Kraner Šumenjak and Tepeh posed Question One. Trureturing later formalized a five-color counterexample that refutes the universal inequality. 问题一由 Erveš、Kraner Šumenjak 和 Tepeh 提出。Trureturing 随后形式化了五色反例，否证了这一全称不等式。"
-      },
       "reading": {
         "en": {
           "statement": "Is it true that for every finite simple undirected graph $G$ and every integer $k\\ge 5$, the rainbow total domination number satisfies\n\n$$\\gamma_{k\\mathrm{rt}}(G)\\ge 2\\gamma(G)?$$",
@@ -37,7 +23,45 @@
           "title": "五色及以上的彩虹全支配数是否至少为支配数的两倍",
           "value": "此题考察在至少有五种颜色时，普通支配数的两倍能否作为彩虹全支配数的普遍下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The exact threshold of five is included. Both minima vanish on the empty graph, and vertices with no neighbors can carry labels of two colors.",
+        "correspondence": {
+          "conclusion": "Twice the ordinary domination number is at most the rainbow total domination number with the stated color count.",
+          "correspondence": "Finite vertex sets, adjacency and color subsets encode the objects directly. The open neighborhood union is encoded by a witness for each color.",
+          "definitions": "The two graph parameters minimize ordinary dominating set size and feasible rainbow total labeling weight. Feasibility has separate implications for empty and singleton labels.",
+          "hypotheses": "The graph is finite, simple and undirected, and the integer color count is at least five. Neither connectivity nor bipartiteness is assumed.",
+          "reviewer": "site-review-sAXqt_s8g8iGJnWiqC1932QoBaT7o9rT5hJVCF5T1kE",
+          "scope": "The proposition expresses all of Question One. The five color sufficiency observation follows from monotonicity and Conjecture Fourteen poses a distinct four color bound.",
+          "source_statement": "The version of record published on February 19, 2026 asks the universal lower bound in Section Four, Question One. Section One supplies the definitions."
+        },
+        "dependencies": "The frozen source uses Mathlib finite sets, simple graph adjacency, finite sums and natural infima. The saved problem references identify the external counterexample that resolves the question.",
+        "domains": "Finite vertex types with a simple graph encode the finite undirected graph domain. Under the integer threshold, conversion to a natural number preserves the size of the palette.",
+        "evidence": {
+          "audit_sha256": "81c952cd7a3bf4611c3f32da3ea0d2fae067ded3deaf9e8e56e5713e70711c8d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "13b5b9847f27ef36212819ce2aa0d6083bf2fe4692a08a5dc18feca78a6a336f"
+        },
+        "nonvacuity": "The entire vertex set dominates a finite graph. Two fixed colors assigned at every vertex give a feasible labeling under the stated threshold.",
+        "preparer": "site-publication-f83f43f55f55f834ec300cca7759bb37a410a9e9",
+        "reviewer": "site-review-sAXqt_s8g8iGJnWiqC1932QoBaT7o9rT5hJVCF5T1kE",
+        "source_sha256": "117f2c005a8d2a1baa370fd313f5b14008d09c86fcb93a0302b3779d4b9ffc0f",
+        "target_digest": "d93da79d254a0d426f7710530b9a7dbbc6d6a3a6b6126fad7ebc4d2ba37fa430"
+      },
+      "source": {
+        "authors": [
+          "Rija Erveš",
+          "Tadeja Kraner Šumenjak",
+          "Aleksandra Tepeh"
+        ],
+        "locator": "Section Four, Concluding Remarks, Question One. 第四节“结语”，问题一。",
+        "path": "README.md",
+        "prior_credit": "Erveš, Kraner Šumenjak and Tepeh posed Question One. Trureturing later formalized a five-color counterexample that refutes the universal inequality. 问题一由 Erveš、Kraner Šumenjak 和 Tepeh 提出。Trureturing 随后形式化了五色反例，否证了这一全称不等式。",
+        "revision": "f83f43f55f55f834ec300cca7759bb37a410a9e9",
+        "sha256": "117f2c005a8d2a1baa370fd313f5b14008d09c86fcb93a0302b3779d4b9ffc0f"
+      },
+      "state": "ready",
+      "target_digest": "d93da79d254a0d426f7710530b9a7dbbc6d6a3a6b6126fad7ebc4d2ba37fa430"
     }
   }
 }
