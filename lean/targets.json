@@ -9,5 +9,35 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-080512-6658-RainbowTotalDominationAtLeastTwiceWithFiveOrMoreColors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d93da79d254a0d426f7710530b9a7dbbc6d6a3a6b6126fad7ebc4d2ba37fa430",
+      "source": {
+        "revision": "f83f43f55f55f834ec300cca7759bb37a410a9e9",
+        "path": "README.md",
+        "sha256": "117f2c005a8d2a1baa370fd313f5b14008d09c86fcb93a0302b3779d4b9ffc0f",
+        "authors": [
+          "Rija Erveš",
+          "Tadeja Kraner Šumenjak",
+          "Aleksandra Tepeh"
+        ],
+        "locator": "Section Four, Concluding Remarks, Question One. 第四节“结语”，问题一。",
+        "prior_credit": "Erveš, Kraner Šumenjak and Tepeh posed Question One. Trureturing later formalized a five-color counterexample that refutes the universal inequality. 问题一由 Erveš、Kraner Šumenjak 和 Tepeh 提出。Trureturing 随后形式化了五色反例，否证了这一全称不等式。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every finite simple undirected graph $G$ and every integer $k\\ge 5$, the rainbow total domination number satisfies\n\n$$\\gamma_{k\\mathrm{rt}}(G)\\ge 2\\gamma(G)?$$",
+          "title": "Is rainbow total domination at least twice the domination number with five or more colors?",
+          "value": "The question tests whether twice the ordinary domination number is a universal lower bound for rainbow total domination once at least five colors are available."
+        },
+        "zh": {
+          "statement": "对每个有限简单无向图 $G$ 和每个整数 $k\\ge 5$，是否都有\n\n$$\\gamma_{k\\mathrm{rt}}(G)\\ge 2\\gamma(G)?$$",
+          "title": "五色及以上的彩虹全支配数是否至少为支配数的两倍",
+          "value": "此题考察在至少有五种颜色时，普通支配数的两倍能否作为彩虹全支配数的普遍下界。"
+        }
+      }
+    }
+  }
 }
